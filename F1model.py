@@ -5,7 +5,11 @@ from xgboost import XGBRegressor
 import numpy as np
 import pandas as pd
 
-df=pd.read_csv('train.csv')
+df=pd.read_csv('train.csv') 
+# the train.csv is updated manually. initially it had data till 2024.
+# after predicting for 1st race of 2025, the first races data was added to the train.csv.
+# and prediction was done for 2025, 2nd race.
+# and so on.
 df_next = pd.read_csv('Race20.csv')
 id_df=pd.read_csv('verify.csv')
 df_next_final = df_next.drop(columns=['Position'])
@@ -68,5 +72,6 @@ f_next['position']=f_next["raw_position"].rank(method="first").astype(int)
 f_next_drop=f_next.drop(columns=['raw_position'])
 f_next_final=f_next_drop.sort_values("position").reset_index(drop=True)
 f_next_final.to_csv('Race20Op.csv',index=False)
+
 
 
