@@ -10,9 +10,8 @@ df_next = pd.read_csv('Race20.csv')
 id_df=pd.read_csv('verify.csv')
 df_next_final = df_next.drop(columns=['Position'])
 
-X = df.drop(columns=['Position'])   # features
-y = df['Position']                  # target
-
+X = df.drop(columns=['Position'])  
+y = df['Position']                 
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, shuffle=False
 )
@@ -26,7 +25,7 @@ model = XGBRegressor(
 param_dist = {
     "n_estimators": np.arange(300, 900, 100),       # 300–800
     "max_depth": np.arange(3, 10),                  # 3–9
-    "learning_rate": [0.01, 0.03, 0.05, 0.1],       # good LR options
+    "learning_rate": [0.01, 0.03, 0.05, 0.1],       
     "subsample": [0.7, 0.8, 0.9, 1.0],              # row sampling
     "colsample_bytree": [0.7, 0.8, 0.9, 1.0],       # feature sampling
     "min_child_weight": [1, 3, 5, 7],
@@ -38,7 +37,7 @@ tscv = TimeSeriesSplit(n_splits=5)
 rs = RandomizedSearchCV(
     estimator=model,
     param_distributions=param_dist,
-    n_iter=40,                                  # 40 random combinations — fast + effective
+    n_iter=40,                                  # 40 random combinations
     scoring="neg_root_mean_squared_error",
     cv=tscv,
     n_jobs=-1,
@@ -69,4 +68,5 @@ f_next['position']=f_next["raw_position"].rank(method="first").astype(int)
 f_next_drop=f_next.drop(columns=['raw_position'])
 f_next_final=f_next_drop.sort_values("position").reset_index(drop=True)
 f_next_final.to_csv('Race20Op.csv',index=False)
+
 
